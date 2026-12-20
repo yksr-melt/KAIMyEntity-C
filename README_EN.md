@@ -36,7 +36,7 @@ I can't support and guarantee that this mod work without any bugs.
 (6) Rename the copied EntityPlayer folder "EntityPlayer_(YourName)".  
  (e.g.) "EntityPlayer_Gengorou-C"  
 (7) Put 3D model files in EntityPlayer_(YourName) folder.  
-(8) Rename the 3D model file "model.pmx" (or "model.pmd").  
+(8) Rename the 3D model file "model.pmx" (or "model.pmd"). If neither exists, the .pmx (or .pmd) file in the folder is used.  
 (9) Select world, and start the game.
 
 ### Exmaple of directory tree

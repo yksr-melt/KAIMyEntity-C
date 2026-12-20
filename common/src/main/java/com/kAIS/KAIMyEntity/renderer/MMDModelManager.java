@@ -44,10 +44,33 @@ public class MMDModelManager {
                 modelFilenameStr = pmdModelFilename.getAbsolutePath();
                 isPMD = true;
             } else {
-                return null;
+                // model.pmx / model.pmd が無いときは、フォルダ内の .pmx (無ければ .pmd) を使う
+                File found = FindModelFile(modelDir, ".pmx");
+                isPMD = false;
+                if (found == null) {
+                    found = FindModelFile(modelDir, ".pmd");
+                    isPMD = true;
+                }
+                if (found == null) {
+                    if (modelDir.isDirectory())
+                        logger.warn("No .pmx or .pmd model file found in " + modelDirStr);
+                    return null;
+                }
+                modelFilenameStr = found.getAbsolutePath();
+                logger.info("model.pmx/model.pmd not found, using " + modelFilenameStr);
             }
         }
         return MMDModelOpenGL.Create(modelFilenameStr, modelDirStr, isPMD, layerCount);
+    }
+
+    static File FindModelFile(File modelDir, String extension) {
+        File[] files = modelDir.listFiles((dir, name) -> name.toLowerCase(java.util.Locale.ROOT).endsWith(extension));
+        if (files == null || files.length == 0)
+            return null;
+        java.util.Arrays.sort(files);
+        if (files.length > 1)
+            logger.warn("Multiple " + extension + " files found in " + modelDir.getAbsolutePath() + ", using " + files[0].getName());
+        return files[0];
     }
 
     public static Model GetModel(String modelName, String uuid) {

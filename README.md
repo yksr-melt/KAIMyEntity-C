@@ -44,7 +44,7 @@ OpenGLなんかチンプンカンプンで、その上Javaのコードに触れ�
 (5)KAIMyEntityフォルダ内のEntityPlayerフォルダをその場でコピー&ペースト。  
 (6)コピーしたEntityPlayerフォルダを「EntityPlayer_(プレイヤー名)」に改名。  
 (7)EntityPlayer_(プレイヤー名)フォルダにモデルのファイルたちを配置。  
-(8)モデルのファイル名をmodel.pmx(またはmodel.pmd)に変更。  
+(8)モデルのファイル名をmodel.pmx(またはmodel.pmd)に変更。(model.pmx/model.pmdが無い場合は、フォルダ内の.pmx(無ければ.pmd)ファイルが使われます。)  
 (9)ワールドを選択してゲームを開始。
 
 ### ファイルの配置例
